@@ -48,7 +48,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxWeightPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxWeightPR : public SPxPricer<R>
 {
 private:
 
@@ -190,5 +190,10 @@ public:
 
 // For general templated functions
 #include "spxweightpr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxWeightPR)
+} // namespace soplex
 
 #endif // _SPXWEIGHTPR_H_

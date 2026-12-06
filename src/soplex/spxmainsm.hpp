@@ -5350,38 +5350,4 @@ void SPxMainSM<R>::unsimplify(const VectorBase<R>& x, const VectorBase<R>& y,
    m_postsolved = true;
 }
 
-// Pretty-printing of solver status.
-template <class R>
-std::ostream& operator<<(std::ostream& os, const typename SPxSimplifier<R>::Result& status)
-{
-   switch(status)
-   {
-   case SPxSimplifier<R>::OKAY:
-      os << "SUCCESS";
-      break;
-
-   case SPxSimplifier<R>::INFEASIBLE:
-      os << "INFEASIBLE";
-      break;
-
-   case SPxSimplifier<R>::DUAL_INFEASIBLE:
-      os << "DUAL_INFEASIBLE";
-      break;
-
-   case SPxSimplifier<R>::UNBOUNDED:
-      os << "UNBOUNDED";
-      break;
-
-   case SPxSimplifier<R>::VANISHED:
-      os << "VANISHED";
-      break;
-
-   default:
-      os << "UNKNOWN";
-      break;
-   }
-
-   return os;
-}
-
 } //namespace soplex

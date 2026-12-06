@@ -49,7 +49,7 @@ namespace soplex
    pointers to the \em column \ref soplex::SVectorBase<R> "SVectors" of this matrix.
 */
 template <class R>
-class SLinSolver
+class SOPLEX_EXPORT_TEMPLATE_CLASS SLinSolver
 {
 public:
 
@@ -228,5 +228,6 @@ public:
 
 };
 
+SOPLEX_EXTERN_TEMPLATE(SLinSolver)
 } // namespace soplex
 #endif // _SLINSOLVER_H_

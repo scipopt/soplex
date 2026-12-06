@@ -104,7 +104,7 @@ class SPxMainSM;
 
 
 template <class R>
-class SPxLPBase : protected LPRowSetBase<R>, protected LPColSetBase<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxLPBase : protected LPRowSetBase<R>, protected LPColSetBase<R>
 {
    template <class S> friend class SPxLPBase;
    friend SPxBasisBase<R>;
@@ -3039,5 +3039,11 @@ public:
 #define SOPLEX_DEBUG
 #undef SOPLEX_DEBUG_SPXLPBASE
 #endif
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxLPBase)
+extern template class SOPLEX_EXPORT_TEMPLATE SPxLPBase<Rational>;
+} // namespace soplex
 
 #endif // _SPXLPBASE_H_

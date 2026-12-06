@@ -140,15 +140,49 @@ LIBDIR		=	lib
 INCLUDEDIR	=	include
 NAME		   =	soplex
 
-LIBOBJ = 	soplex/didxset.o \
+LIBOBJ = 	soplex.o \
+				soplex/clufactor.o \
+				soplex/didxset.o \
 				soplex/idxset.o \
 				soplex/mpsinput.o \
 				soplex/nameset.o \
+				soplex/slinsolver.o \
+				soplex/slufactor.o \
+				soplex/spxautopr.o \
+				soplex/spxbasis.o \
+				soplex/spxboundflippingrt.o \
+				soplex/spxdantzigpr.o \
+				soplex/spxdefaultrt.o \
 				soplex/spxdefines.o \
+				soplex/spxdevexpr.o \
+				soplex/spxequilisc.o \
+				soplex/spxfastrt.o \
+				soplex/spxgeometsc.o \
 				soplex/spxgithash.o \
+				soplex/spxharrisrt.o \
+				soplex/spxhybridpr.o \
 				soplex/spxid.o \
+				soplex/spxleastsqsc.o \
+				soplex/spxlpbase.o \
+				soplex/spxmainsm.o \
 				soplex/spxout.o \
+				soplex/spxpapilo.o \
+				soplex/spxparmultpr.o \
+				soplex/spxpricer.o \
+				soplex/spxratiotester.o \
+				soplex/spxscaler.o \
+				soplex/spxsimplifier.o \
+				soplex/spxsolver.o \
+				soplex/spxstarter.o \
+				soplex/spxsteepexpr.o \
+				soplex/spxsteeppr.o \
+				soplex/spxsumst.o \
+				soplex/spxvectorst.o \
+				soplex/spxweightpr.o \
+				soplex/spxweightst.o \
+				soplex/updatevector.o \
 				soplex/usertimer.o \
+				soplex/validation.o \
 				soplex/wallclocktimer.o
 
 BINOBJ		=	soplexmain.o
@@ -629,48 +663,11 @@ $(CONFIGFILE):
 		@mkdir -p $(@D)
 		@echo "#ifndef __SPXCONFIG_H__" > $(CONFIGFILE)
 		@echo "#define __SPXCONFIG_H__" >> $(CONFIGFILE)
-		@echo "/* If we're building a static lib, a user may define SOPLEX_NO_EXPORT, SOPLEX_EXPORT" >> $(CONFIGFILE)
-		@echo "   and/or SOPLEX_EXPORT_TEMPLATE beforehand. */" >> $(CONFIGFILE)
 ifeq ($(SHARED), true)
 		@echo "/* #undef SOPLEX_STATIC_LIB */" >> $(CONFIGFILE)
 else
 		@echo "#define SOPLEX_STATIC_LIB" >> $(CONFIGFILE)
 endif
-		@echo "#if defined(_MSC_VER)" >> $(CONFIGFILE)
-		@echo "   #ifndef SOPLEX_NO_EXPORT" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_NO_EXPORT" >> $(CONFIGFILE)
-		@echo "   #endif" >> $(CONFIGFILE)
-		@echo "   #if defined(SOPLEX_STATIC_LIB)" >> $(CONFIGFILE)
-		@echo "      #ifndef SOPLEX_EXPORT" >> $(CONFIGFILE)
-		@echo "         #define SOPLEX_EXPORT" >> $(CONFIGFILE)
-		@echo "      #endif" >> $(CONFIGFILE)
-		@echo "      #ifndef SOPLEX_EXPORT_TEMPLATE" >> $(CONFIGFILE)
-		@echo "         #define SOPLEX_EXPORT_TEMPLATE" >> $(CONFIGFILE)
-		@echo "      #endif" >> $(CONFIGFILE)
-		@echo "   #elif defined(SOPLEX_BUILD_SHARED_LIB)" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT __declspec(dllexport)" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT_TEMPLATE __declspec(dllexport)" >> $(CONFIGFILE)
-		@echo "   #else" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT __declspec(dllimport)" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT_TEMPLATE __declspec(dllimport)" >> $(CONFIGFILE)
-		@echo "   #endif" >> $(CONFIGFILE)
-		@echo "#else" >> $(CONFIGFILE)
-		@echo "   #if defined(SOPLEX_STATIC_LIB) || !defined(SOPLEX_BUILD_SHARED_LIB)" >> $(CONFIGFILE)
-		@echo "      #ifndef SOPLEX_NO_EXPORT" >> $(CONFIGFILE)
-		@echo "         #define SOPLEX_NO_EXPORT" >> $(CONFIGFILE)
-		@echo "      #endif" >> $(CONFIGFILE)
-		@echo "      #ifndef SOPLEX_EXPORT" >> $(CONFIGFILE)
-		@echo "         #define SOPLEX_EXPORT" >> $(CONFIGFILE)
-		@echo "      #endif" >> $(CONFIGFILE)
-		@echo "      #ifndef SOPLEX_EXPORT_TEMPLATE" >> $(CONFIGFILE)
-		@echo "         #define SOPLEX_EXPORT_TEMPLATE" >> $(CONFIGFILE)
-		@echo "      #endif" >> $(CONFIGFILE)
-		@echo "   #else" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_NO_EXPORT __attribute__((visibility("hidden")))" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT __attribute__((visibility("default")))" >> $(CONFIGFILE)
-		@echo "      #define SOPLEX_EXPORT_TEMPLATE" >> $(CONFIGFILE)
-		@echo "   #endif" >> $(CONFIGFILE)
-		@echo "#endif" >> $(CONFIGFILE)
 ifeq ($(SYSTEM_FMT), true)
 		@echo "#define SOPLEX_HAS_SYSTEM_FMT 1" >> $(CONFIGFILE)
 else

@@ -170,7 +170,7 @@ namespace soplex
 {
 
 template<class R>
-class Presol : public SPxSimplifier<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS Presol : public SPxSimplifier<R>
 {
 private:
 
@@ -945,3 +945,8 @@ void Presol<R>::applyPresolveResultsToRows(SPxLPBase <R>& lp, const papilo::Prob
 } // namespace soplex
 
 #endif /* !SOPLEX_HAS_PAPILO */
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(Presol)
+} // namespace soplex

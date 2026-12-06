@@ -49,7 +49,7 @@ namespace soplex
    See SPxRatioTester for a class documentation.
 */
 template <class R>
-class SPxDefaultRT : public SPxRatioTester<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxDefaultRT : public SPxRatioTester<R>
 {
 public:
 
@@ -96,5 +96,10 @@ public:
 } // namespace soplex
 
 #include "spxdefaultrt.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxDefaultRT)
+} // namespace soplex
 
 #endif // _SPXDEFAULTRT_H_

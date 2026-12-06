@@ -28,7 +28,9 @@
 #ifndef _EXCEPTIONS_H_
 #define _EXCEPTIONS_H_
 
-#include <string.h>
+#include <string>
+
+#include "soplex/soplex_export.h"
 
 namespace soplex
 {

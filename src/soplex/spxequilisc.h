@@ -42,7 +42,7 @@ namespace soplex
    LPs rows and columns.
 */
 template <class R>
-class SPxEquiliSC : public SPxScaler<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxEquiliSC : public SPxScaler<R>
 {
 public:
    /// compute equilibrium scaling vector rounded to power of two
@@ -86,5 +86,10 @@ public:
 } // namespace soplex
 
 #include "spxequilisc.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxEquiliSC)
+} // namespace soplex
 
 #endif // _SPXEQUILISC_H_

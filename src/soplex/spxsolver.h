@@ -102,7 +102,7 @@ class SPxBoundFlippingRT;
 */
 
 template <class R>
-class SPxSolverBase : public SPxLPBase<R>, protected SPxBasisBase<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxSolverBase : public SPxLPBase<R>, protected SPxBasisBase<R>
 {
    friend SoPlexBase<R>;
    friend SPxFastRT<R>;
@@ -2419,5 +2419,14 @@ typedef SPxSolverBase<Real> SPxSolver;
 #include "spxwritestate.hpp"
 #include "spxfileio.hpp"
 #include "spxquality.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxSolverBase)
+SOPLEX_EXTERN_OPERATOR(SPxSolverBase, VarStatus)
+SOPLEX_EXTERN_OPERATOR(SPxSolverBase, Status)
+SOPLEX_EXTERN_OPERATOR(SPxSolverBase, Type)
+SOPLEX_EXTERN_OPERATOR(SPxSolverBase, Representation)
+} // namespace soplex
 
 #endif // _SPXSOLVER_H_

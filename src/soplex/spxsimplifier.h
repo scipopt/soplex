@@ -48,7 +48,7 @@ namespace soplex
    can reconstruct the primal/dual solution of the unsimplified LP.
 */
 template <class R>
-class SPxSimplifier
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxSimplifier
 {
 protected:
    //-------------------------------------
@@ -277,9 +277,41 @@ public:
 
 };
 
-/// Pretty-printing of simplifier status
+/// Pretty-printing of simplifier status.
 template <class R>
-std::ostream& operator<<(std::ostream& os, const typename SPxSimplifier<R>::Result& status);
+std::ostream& operator<<(std::ostream& os, const typename SPxSimplifier<R>::Result& status)
+{
+   switch(status)
+   {
+   case SPxSimplifier<R>::OKAY:
+      os << "SUCCESS";
+      break;
 
+   case SPxSimplifier<R>::INFEASIBLE:
+      os << "INFEASIBLE";
+      break;
+
+   case SPxSimplifier<R>::DUAL_INFEASIBLE:
+      os << "DUAL_INFEASIBLE";
+      break;
+
+   case SPxSimplifier<R>::UNBOUNDED:
+      os << "UNBOUNDED";
+      break;
+
+   case SPxSimplifier<R>::VANISHED:
+      os << "VANISHED";
+      break;
+
+   default:
+      os << "UNKNOWN";
+      break;
+   }
+
+   return os;
+}
+
+SOPLEX_EXTERN_TEMPLATE(SPxSimplifier)
+SOPLEX_EXTERN_OPERATOR(SPxSimplifier, Result)
 } // namespace soplex
 #endif // _SPXSIMPLIFIER_H_

@@ -35,7 +35,7 @@ namespace soplex
 {
 
 template <class R>
-class Validation
+class SOPLEX_EXPORT_TEMPLATE_CLASS Validation
 {
 public:
 
@@ -75,5 +75,10 @@ public:
 
 // For general templated functions
 #include "validation.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(Validation)
+} /* namespace soplex */
 
 #endif /* SRC_VALIDATION_H_ */

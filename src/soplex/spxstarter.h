@@ -48,7 +48,7 @@ namespace soplex
    SoPlex. Loaded bases must be nonsingular.
 */
 template <class R>
-class SPxStarter
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxStarter
 {
 protected:
 
@@ -142,5 +142,10 @@ private:
 
 // For general templated functions
 #include "spxstarter.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxStarter)
+} // namespace soplex
 
 #endif // _SPXDSTARTER_H_

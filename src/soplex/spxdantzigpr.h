@@ -45,7 +45,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxDantzigPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxDantzigPR : public SPxPricer<R>
 {
 private:
    int                   selectLeaveSparse();/**< sparse pricing method for leaving Simplex */
@@ -107,5 +107,10 @@ public:
 
 // For general tempalted functions
 #include "spxdantzigpr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxDantzigPR)
+} // namespace soplex
 
 #endif // _SPXDEFAULTPRR_H_

@@ -44,7 +44,7 @@ namespace soplex
    On the Automatic Scaling of Matrices for Gaussian Elimination (1972).
 */
 template <class R>
-class SPxLeastSqSC : public SPxScaler<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxLeastSqSC : public SPxScaler<R>
 {
 public:
    //-------------------------------------
@@ -91,6 +91,11 @@ private:
 
 // For the general templated files
 #include "spxleastsqsc.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxLeastSqSC)
+} // namespace soplex
 
 #endif // _SPXLEASTSQSC_H_
 

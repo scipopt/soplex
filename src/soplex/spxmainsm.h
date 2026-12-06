@@ -68,7 +68,7 @@ namespace soplex
    - duplicate rows / columns
 */
 template <class R>
-class SPxMainSM : public SPxSimplifier<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxMainSM : public SPxSimplifier<R>
 {
 private:
    //---------------------------------------------------------------------
@@ -1668,5 +1668,10 @@ private:
 
 // For including general templated functions
 #include "spxmainsm.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxMainSM)
+} // namespace soplex
 
 #endif // _SPXMAINSM_H_

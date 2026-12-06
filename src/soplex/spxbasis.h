@@ -90,7 +90,7 @@ class SPxSolverBase;
    be called for solving linear systems.
 */
 template <class R> // theLP gets templated
-class SPxBasisBase
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxBasisBase
 {
 public:
 
@@ -1029,5 +1029,12 @@ typedef SPxBasisBase<Real> SPxBasis;
 #define SOPLEX_DEBUG
 #undef SOPLEX_DEBUG_SPXBASIS
 #endif
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxBasisBase)
+SOPLEX_EXTERN_OPERATOR(SPxBasisBase, SPxStatus)
+SOPLEX_EXTERN_OPERATOR(SPxBasisBase, Desc::Status)
+} // namespace soplex
 
 #endif // _SPXBASIS_H_

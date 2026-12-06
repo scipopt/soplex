@@ -59,7 +59,7 @@ namespace soplex
     nonzero indices of \f$\delta\f$.
 */
 template <class R>
-class UpdateVector : public VectorBase<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS UpdateVector : public VectorBase<R>
 {
 private:
 
@@ -190,5 +190,10 @@ public:
 
 // General templated functions
 #include "soplex/updatevector.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(UpdateVector)
+} // namespace soplex
 
 #endif // _UPDATEVECTOR_H_

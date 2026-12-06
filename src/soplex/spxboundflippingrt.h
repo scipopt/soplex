@@ -57,7 +57,7 @@ namespace soplex
    See SPxRatioTester for a class documentation.
 */
 template <class R>
-class SPxBoundFlippingRT : public SPxFastRT<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxBoundFlippingRT : public SPxFastRT<R>
 {
 private:
    /**@name substructures */
@@ -280,5 +280,10 @@ public:
 } // namespace soplex
 
 #include "spxboundflippingrt.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxBoundFlippingRT)
+} // namespace soplex
 
 #endif // _SPXBOUNDFLIPPINGRT_H_

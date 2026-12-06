@@ -2,4 +2,4 @@ LDFLAGS		+=	-lm
 ARFLAGS		=	crs
 ZLIB_FLAGS	=
 ZLIB_LDFLAGS 	=	-lz
-CXXFLAGS        +=      $(GCCWARN) -ffp-contract=off -std=c++14
+CXXFLAGS        +=      $(GCCWARN) -ffp-contract=off -fvisibility=hidden -fvisibility-inlines-hidden -std=c++14

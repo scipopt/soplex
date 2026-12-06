@@ -47,7 +47,7 @@ namespace soplex
 */
 /**@todo HarrisRT leads to cycling in dcmulti.sub.lp */
 template <class R>
-class SPxHarrisRT : public SPxRatioTester<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxHarrisRT : public SPxRatioTester<R>
 {
 private:
 
@@ -130,5 +130,9 @@ public:
 // For the general template
 #include "spxharrisrt.hpp"
 
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxHarrisRT)
+} // namespace soplex
 
 #endif // _SPXHARRISRT_H_

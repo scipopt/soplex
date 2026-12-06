@@ -44,7 +44,7 @@ namespace soplex
    build up an approximated solution vector.
 */
 template <class R>
-class SPxSumST : public SPxVectorST<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxSumST : public SPxVectorST<R>
 {
 protected:
 
@@ -98,4 +98,10 @@ public:
 } // namespace soplex
 
 #include "spxsumst.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxSumST)
+} // namespace soplex
+
 #endif // _SPXSUMST_H_

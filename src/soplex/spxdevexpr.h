@@ -50,7 +50,7 @@ namespace soplex
          (row representation?).
 */
 template <class R>
-class SPxDevexPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxDevexPR : public SPxPricer<R>
 {
 private:
 
@@ -171,5 +171,10 @@ public:
 } // namespace soplex
 
 #include "spxdevexpr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxDevexPR)
+} // namespace soplex
 
 #endif // _SPXDEVEXPR_H_

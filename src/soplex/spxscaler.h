@@ -83,7 +83,7 @@ class SPxLPBase;
 */
 
 template <class R>
-class SPxScaler
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxScaler
 {
 protected:
 
@@ -266,5 +266,10 @@ public:
 
 // General templated definitions
 #include "spxscaler.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxScaler)
+} // namespace soplex
 
 #endif // _SPXSCALER_H_
