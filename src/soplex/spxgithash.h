@@ -29,7 +29,7 @@
 #ifndef _SPXGITHASH_H_
 #define _SPXGITHASH_H_
 
-#include "soplex/config.h"
+#include "soplex/soplex_export.h"
 
 namespace soplex
 {

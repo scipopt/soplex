@@ -1,6 +1,6 @@
 CXX	=	insure g++
 CPPFLAGS=	-I$(OBJDIR)/include -Isrc 
-CXXFLAGS=	-g -DNDEBUG
+CXXFLAGS=	-g -DNDEBUG -fvisibility=hidden -fvisibility-inlines-hidden -std=c++14
 LDFLAGS	=	-lm
 ARFLAGS	=	crs
 ZLIB_FLAGS	=

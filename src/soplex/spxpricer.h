@@ -53,7 +53,7 @@ namespace soplex
    #setType().
 */
 template <class R>
-class SPxPricer
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxPricer
 {
 protected:
 
@@ -323,6 +323,6 @@ public:
 
 };
 
-
+SOPLEX_EXTERN_TEMPLATE(SPxPricer)
 } // namespace soplex
 #endif // _SPXPRICER_H_

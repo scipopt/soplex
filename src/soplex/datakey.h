@@ -30,7 +30,7 @@
 
 #include <assert.h>
 
-#include "soplex/config.h"
+#include "soplex/soplex_export.h"
 
 namespace soplex
 {

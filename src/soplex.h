@@ -117,7 +117,7 @@ namespace soplex
  * @ingroup Algo
  */
 template <class R>
-class SoPlexBase
+class SOPLEX_EXPORT_TEMPLATE_CLASS SoPlexBase
 {
 public:
 
@@ -1819,17 +1819,8 @@ private:
    SPxStarter<R>* _starter;
 
 #if SOPLEX_HAS_BOOST
-#if SOPLEX_HAS_MPFR
    //----------------------------- BOOSTED SOLVER -----------------------------
-   // multiprecision type used for the boosted solver
-   using BP = number<mpfr_float_backend<0>, et_off>;
-#else /* !SOPLEX_HAS_MPFR */
-#if SOPLEX_HAS_GMP
-   using BP = number<gmp_float<50>, et_off>;
-#else /* !SOPLEX_HAS_GMP */
-   using BP = number<cpp_dec_float<50>, et_off>;
-#endif /* SOPLEX_HAS_GMP */
-#endif /* SOPLEX_HAS_MPFR */
+   using BP = BoostedReal;
 #else
    using BP = double;
 #endif
@@ -2688,5 +2679,10 @@ typedef SoPlexBase<Real> SoPlex;
 #include "soplex/solverational.hpp"
 #include "soplex/testsoplex.hpp"
 #include "soplex/solvereal.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SoPlexBase)
+} // namespace soplex
 
 #endif // _SOPLEX_H_

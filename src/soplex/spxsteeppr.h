@@ -48,7 +48,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxSteepPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxSteepPR : public SPxPricer<R>
 {
 public:
 
@@ -217,4 +217,10 @@ public:
 };
 
 } // namespace soplex
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxSteepPR)
+} // namespace soplex
+
 #endif // _SPXSTEEPPR_H_

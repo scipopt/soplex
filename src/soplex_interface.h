@@ -1,4 +1,4 @@
-#include "soplex/config.h"
+#include "soplex/soplex_export.h"
 
 #ifdef __cplusplus
 extern "C" {

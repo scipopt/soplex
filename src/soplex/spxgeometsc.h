@@ -42,7 +42,7 @@ namespace soplex
    LPs rows and columns.
 */
 template <class R>
-class SPxGeometSC : public SPxScaler<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxGeometSC : public SPxScaler<R>
 {
 protected:
 
@@ -88,5 +88,10 @@ public:
 } // namespace soplex
 
 #include "spxgeometsc.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxGeometSC)
+} // namespace soplex
 
 #endif // _SPXGEOMETSC_H_

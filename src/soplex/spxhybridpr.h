@@ -50,7 +50,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxHybridPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxHybridPR : public SPxPricer<R>
 {
    //-------------------------------------
    /**@name Data */
@@ -183,4 +183,10 @@ public:
 
 // For general templated functions
 #include "spxhybridpr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxHybridPR)
+} // namespace soplex
+
 #endif // _SPXHYBRIDPR_H_

@@ -50,7 +50,7 @@ namespace soplex
    See SPxRatioTester for a class documentation.
 */
 template <class R>
-class SPxFastRT : public SPxRatioTester<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxFastRT : public SPxRatioTester<R>
 {
 protected:
    //-------------------------------------
@@ -263,5 +263,10 @@ public:
 } // namespace soplex
 
 #include "spxfastrt.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxFastRT)
+} // namespace soplex
 
 #endif // _SPXFASTRT_H_

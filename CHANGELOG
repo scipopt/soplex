@@ -10,6 +10,8 @@ fixed bugs:
 interface & parameters:
 - change the SOPLEX_REAL_FORMAT macro from fixed-point to general conversion to avoid trailing zeros
 - write real values with 17 significant digits in the LP, MPS, and basis matrix file writers
+- add header soplex_export.h with export attributes SOPLEX_EXPORT, SOPLEX_EXPORT_TEMPLATE, and SOPLEX_EXPORT_TEMPLATE_CLASS and remove macro SOPLEX_NO_EXPORT for selective visibility declaration
+- instantiate class templates for types Real, BoostedReal, float128, and cpp_dec_float of precision 50, 100, and 200 as well as SPxLPBase<Rational> with alias BoostedReal for multiprecision type in spxdefines.h to avoid recompilation in including projects
 
 build system:
 - removed MT option.
@@ -23,6 +25,7 @@ build system:
 - add include layer obj/O.$(BASE)/include for generated files of make system, linked by lib/include, which is required to include in make system
 - generate config.h in include instead of source directory to avoid unnecessary recompilation in make system
 - replace make depend by generating dependencies during compilation in make system
+- set hidden visibility for GCC, Clang, and Intel compilers
 
 miscellaneous:
 

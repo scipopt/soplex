@@ -63,7 +63,7 @@ namespace soplex
    if it becomes primal.
 */
 template <class R>
-class SPxWeightST : public SPxStarter<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxWeightST : public SPxStarter<R>
 {
 private:
 
@@ -214,5 +214,10 @@ public:
 
 // For general templated functions
 #include "spxweightst.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxWeightST)
+} // namespace soplex
 
 #endif // _SPXWEIGHTST_H_

@@ -55,13 +55,18 @@
 /*
  * include build configuration flags
  */
-#ifndef SOPLEX_NO_CONFIG_HEADER
-#include "soplex/config.h"
-#endif
+#include "soplex/soplex_export.h"
 
 #if SOPLEX_HAS_BOOST
 #include <boost/version.hpp>
+/* Export number types to imply their instantiations for GCC. */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC visibility push(default)
+#endif
 #include <boost/multiprecision/number.hpp>
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC visibility pop
+#endif
 #if SOPLEX_HAS_QUADMATH
 #include <boost/multiprecision/float128.hpp>
 #endif /* SOPLEX_HAS_QUADMATH */
@@ -509,6 +514,17 @@ inline int spxSnprintf(
 
 using namespace boost::multiprecision;
 
+// multiprecision type used for the boosted solver
+#if SOPLEX_HAS_MPFR
+using BoostedReal = number<mpfr_float_backend<0>, et_off>;
+#else /* !SOPLEX_HAS_MPFR */
+#if SOPLEX_HAS_GMP
+using BoostedReal = number<gmp_float<50>, et_off>;
+#else /* !SOPLEX_HAS_GMP */
+using BoostedReal = number<cpp_dec_float<50>, et_off>;
+#endif /* SOPLEX_HAS_GMP */
+#endif /* SOPLEX_HAS_MPFR */
+
 #if SOPLEX_HAS_GMP
 template<boost::multiprecision::expression_template_option eto>
 inline number<gmp_rational, eto> ldexp(number<gmp_rational, eto>, int exp)
@@ -598,6 +614,66 @@ inline number<T, et> relDiff(number<T, et> a,
    return (a - b) / (maxAbs(a, b) > 1.0 ? maxAbs(a, b) : 1.0);
 }
 #endif /* SOPLEX_HAS_BOOST */
+
+/*-----------------------------------------------------------------------------
+ * Explicit Instantiation Macros
+ *-----------------------------------------------------------------------------
+ */
+
+/**
+   Expands \p m(T, p, x, y) for each precision type \p T, where cpp_dec_float<50> is skipped if it
+   equals BoostedReal.
+*/
+#define SOPLEX_CPP_DEC_FLOAT(n) number<cpp_dec_float<n>, et_off>
+#if SOPLEX_HAS_BOOST
+#define SOPLEX_TEMPLATE_BOOSTEDREAL(m, p, x, y) m(BoostedReal, p, x, y)
+#else
+#define SOPLEX_TEMPLATE_BOOSTEDREAL(m, p, x, y)
+#endif
+#if SOPLEX_HAS_BOOST && SOPLEX_HAS_QUADMATH
+#define SOPLEX_TEMPLATE_FLOAT128(m, p, x, y) m(boost::multiprecision::float128, p, x, y)
+#else
+#define SOPLEX_TEMPLATE_FLOAT128(m, p, x, y)
+#endif
+#if SOPLEX_HAS_BOOST && SOPLEX_HAS_CPPMPF && (SOPLEX_HAS_MPFR || SOPLEX_HAS_GMP)
+#define SOPLEX_TEMPLATE_FLOAT50(m, p, x, y) m(SOPLEX_CPP_DEC_FLOAT(50), p, x, y)
+#else
+#define SOPLEX_TEMPLATE_FLOAT50(m, p, x, y)
+#endif
+#if SOPLEX_HAS_BOOST && SOPLEX_HAS_CPPMPF
+#define SOPLEX_TEMPLATE_FLOAT100(m, p, x, y) m(SOPLEX_CPP_DEC_FLOAT(100), p, x, y)
+#define SOPLEX_TEMPLATE_FLOAT200(m, p, x, y) m(SOPLEX_CPP_DEC_FLOAT(200), p, x, y)
+#else
+#define SOPLEX_TEMPLATE_FLOAT100(m, p, x, y)
+#define SOPLEX_TEMPLATE_FLOAT200(m, p, x, y)
+#endif
+#define SOPLEX_TEMPLATE_TYPES(m, p, x, y)       \
+   m(Real, p, x, y)                             \
+   SOPLEX_TEMPLATE_BOOSTEDREAL(m, p, x, y)      \
+   SOPLEX_TEMPLATE_FLOAT128(m, p, x, y)         \
+   SOPLEX_TEMPLATE_FLOAT50(m, p, x, y)          \
+   SOPLEX_TEMPLATE_FLOAT100(m, p, x, y)         \
+   SOPLEX_TEMPLATE_FLOAT200(m, p, x, y)
+
+/**
+   Instantiation statement with prefix \p p of class template \p x or of the output operator of its
+   type \p y.
+*/
+#define SOPLEX_TEMPLATE_T(T, p, x, y) p x<T>;
+#define SOPLEX_OPERATOR_T(T, p, x, y) p operator<< <T>(std::ostream&, const x<T>::y&);
+
+/**
+   Declarations and definitions of the explicit instantiations for each precision type.
+*/
+#define SOPLEX_EXTERN_TEMPLATE(x) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_TEMPLATE_T, extern template class SOPLEX_EXPORT_TEMPLATE, x, )
+#define SOPLEX_INSTANCE_TEMPLATE(x) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_TEMPLATE_T, template class SOPLEX_EXPORT_TEMPLATE, x, )
+#define SOPLEX_EXTERN_OPERATOR(x, y) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, extern template SOPLEX_EXPORT std::ostream&, x, y)
+#define SOPLEX_INSTANCE_OPERATOR(x, y) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, template std::ostream&, x, y)
+
 using namespace soplex;
 
 } // namespace soplex

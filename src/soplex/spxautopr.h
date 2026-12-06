@@ -48,7 +48,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxAutoPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxAutoPR : public SPxPricer<R>
 {
 private:
 
@@ -146,5 +146,10 @@ public:
 
 // For general templated functions
 #include "spxautopr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxAutoPR)
+} // namespace soplex
 
 #endif // _SPXAUTOPR_H_

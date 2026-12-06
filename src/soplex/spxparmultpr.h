@@ -54,7 +54,7 @@ namespace soplex
    See SPxPricer for a class documentation.
 */
 template <class R>
-class SPxParMultPR : public SPxPricer<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxParMultPR : public SPxPricer<R>
 {
 private:
 
@@ -156,4 +156,10 @@ public:
 } // namespace soplex
 
 #include "spxparmultpr.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxParMultPR)
+} // namespace soplex
+
 #endif // _SPXPARMULTPRR_H_

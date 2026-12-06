@@ -51,7 +51,7 @@ namespace soplex
    occurred only the most recent one is valid for generating the starting base.
 */
 template <class R>
-class SPxVectorST : public SPxWeightST<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxVectorST : public SPxWeightST<R>
 {
 private:
 
@@ -144,4 +144,10 @@ public:
 
 // For general templated files
 #include "spxvectorst.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SPxVectorST)
+} // namespace soplex
+
 #endif // _SPXVECTORST_H_

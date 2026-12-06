@@ -47,7 +47,7 @@ namespace soplex
  * factorization implemented in CLUFactor.
  */
 template <class R>
-class SLUFactor : public SLinSolver<R>, protected CLUFactor<R>
+class SOPLEX_EXPORT_TEMPLATE_CLASS SLUFactor : public SLinSolver<R>, protected CLUFactor<R>
 {
 public:
 
@@ -344,4 +344,10 @@ private:
 } // namespace soplex
 
 #include "slufactor.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(SLUFactor)
+} // namespace soplex
+
 #endif // _SLUFACTOR_H_

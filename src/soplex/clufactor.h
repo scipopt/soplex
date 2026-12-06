@@ -46,7 +46,7 @@ namespace soplex
  * FOREST-TOMLIN or ETA updates, using dynamic Markowitz pivoting.
  */
 template <class R>
-class CLUFactor
+class SOPLEX_EXPORT_TEMPLATE_CLASS CLUFactor
 {
 public:
 
@@ -504,5 +504,10 @@ protected:
 
 // For general templated functions
 #include "clufactor.hpp"
+
+namespace soplex
+{
+SOPLEX_EXTERN_TEMPLATE(CLUFactor)
+} // namespace soplex
 
 #endif // _CLUFACTOR_H_

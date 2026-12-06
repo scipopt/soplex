@@ -47,7 +47,7 @@ namespace soplex
    #selectEnter() for computing the ratio test in leaving simplex.
 */
 template <class R>
-class SPxRatioTester
+class SOPLEX_EXPORT_TEMPLATE_CLASS SPxRatioTester
 {
 protected:
 
@@ -227,6 +227,6 @@ public:
 
 };
 
-
+SOPLEX_EXTERN_TEMPLATE(SPxRatioTester)
 } // namespace soplex
 #endif // _SPXRATIOTESTER_H_

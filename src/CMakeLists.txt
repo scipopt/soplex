@@ -21,21 +21,54 @@ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/soplex/config.h.in"
 
 # Create a SoPlex library.
 add_library(libsoplex
+   soplex.cpp
    soplex_interface.cpp
+   soplex/clufactor.cpp
    soplex/didxset.cpp
    soplex/idxset.cpp
    soplex/mpsinput.cpp
    soplex/nameset.cpp
+   soplex/slinsolver.cpp
+   soplex/slufactor.cpp
+   soplex/spxautopr.cpp
+   soplex/spxbasis.cpp
+   soplex/spxboundflippingrt.cpp
+   soplex/spxdantzigpr.cpp
+   soplex/spxdefaultrt.cpp
    soplex/spxdefines.cpp
+   soplex/spxdevexpr.cpp
+   soplex/spxequilisc.cpp
+   soplex/spxfastrt.cpp
+   soplex/spxgeometsc.cpp
    soplex/spxgithash.cpp
+   soplex/spxharrisrt.cpp
+   soplex/spxhybridpr.cpp
    soplex/spxid.cpp
+   soplex/spxleastsqsc.cpp
+   soplex/spxlpbase.cpp
+   soplex/spxmainsm.cpp
    soplex/spxout.cpp
+   soplex/spxpapilo.cpp
+   soplex/spxparmultpr.cpp
+   soplex/spxpricer.cpp
+   soplex/spxratiotester.cpp
+   soplex/spxscaler.cpp
+   soplex/spxsimplifier.cpp
+   soplex/spxsolver.cpp
+   soplex/spxstarter.cpp
+   soplex/spxsteepexpr.cpp
+   soplex/spxsteeppr.cpp
+   soplex/spxsumst.cpp
+   soplex/spxvectorst.cpp
+   soplex/spxweightpr.cpp
+   soplex/spxweightst.cpp
+   soplex/updatevector.cpp
    soplex/usertimer.cpp
+   soplex/validation.cpp
    soplex/wallclocktimer.cpp
    )
 set_target_properties(libsoplex PROPERTIES
    PREFIX ""
-   CXX_VISIBILITY_PRESET default
    VERSION ${SOPLEX_VERSION_MAJOR}.${SOPLEX_VERSION_MINOR}.${SOPLEX_VERSION_PATCH}
    SOVERSION ${SOPLEX_VERSION_MAJOR}.${SOPLEX_VERSION_MINOR}
    INTERPROCEDURAL_OPTIMIZATION ${LTO_AVAILABLE})
@@ -148,6 +181,7 @@ foreach(header_file
       soplex/sol.h
       soplex/solverational.hpp
       soplex/solvereal.hpp
+      soplex/soplex_export.h
       soplex/sorter.h
       soplex/spxalloc.h
       soplex/spxautopr.h

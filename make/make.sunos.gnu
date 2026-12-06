@@ -1,1 +1,1 @@
-CXXFLAGS        +=      -ffp-contract=off -std=c++14
+CXXFLAGS        +=      -ffp-contract=off -fvisibility=hidden -fvisibility-inlines-hidden -std=c++14
