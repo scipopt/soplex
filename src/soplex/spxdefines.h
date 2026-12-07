@@ -654,12 +654,19 @@ inline number<T, et> relDiff(number<T, et> a,
 */
 #define SOPLEX_EXTERN_TEMPLATE(x) \
    SOPLEX_TEMPLATE_TYPES(SOPLEX_TEMPLATE_T, extern template class SOPLEX_EXPORT_TEMPLATE, x, )
+#ifdef _MSC_VER
+#define SOPLEX_INSTANCE_TEMPLATE(x) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_TEMPLATE_T, template class SOPLEX_EXPORT, x, )
+#define SOPLEX_EXTERN_OPERATOR(x, y) \
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, extern template SOPLEX_EXPORT_TEMPLATE std::ostream&, x, y)
+#else
 #define SOPLEX_INSTANCE_TEMPLATE(x) \
    SOPLEX_TEMPLATE_TYPES(SOPLEX_TEMPLATE_T, template class SOPLEX_EXPORT_TEMPLATE, x, )
 #define SOPLEX_EXTERN_OPERATOR(x, y) \
    SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, extern template SOPLEX_EXPORT std::ostream&, x, y)
+#endif
 #define SOPLEX_INSTANCE_OPERATOR(x, y) \
-   SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, template std::ostream&, x, y)
+   SOPLEX_TEMPLATE_TYPES(SOPLEX_OPERATOR_T, template SOPLEX_EXPORT std::ostream&, x, y)
 
 using namespace soplex;
 

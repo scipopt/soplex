@@ -32,8 +32,11 @@
 #include "soplex/config.h"
 #endif
 
-/* When building a static lib, a user may define SOPLEX_EXPORT, SOPLEX_EXPORT_TEMPLATE
-   and/or SOPLEX_EXPORT_TEMPLATE_CLASS beforehand. */
+/*
+ * When building a static lib, a user may define SOPLEX_EXPORT, SOPLEX_EXPORT_TEMPLATE
+ * and/or SOPLEX_EXPORT_TEMPLATE_CLASS beforehand.
+ * MSVC exports template at definition since its export attribute forces instantiation.
+ */
 #ifdef _MSC_VER
 #ifdef SOPLEX_STATIC_LIB
 #ifndef SOPLEX_EXPORT
@@ -44,7 +47,7 @@
 #endif
 #elif defined(SOPLEX_BUILD_SHARED_LIB)
 #define SOPLEX_EXPORT __declspec(dllexport)
-#define SOPLEX_EXPORT_TEMPLATE __declspec(dllexport)
+#define SOPLEX_EXPORT_TEMPLATE
 #else
 #define SOPLEX_EXPORT __declspec(dllimport)
 #define SOPLEX_EXPORT_TEMPLATE __declspec(dllimport)
