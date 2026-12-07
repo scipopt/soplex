@@ -2377,30 +2377,6 @@ public:
    void testVecs();
 };
 
-//
-// Auxiliary functions.
-//
-
-/// Pretty-printing of variable status.
-template <class R>
-std::ostream& operator<<(std::ostream& os,
-                         const typename SPxSolverBase<R>::VarStatus& status);
-
-/// Pretty-printing of solver status.
-template <class R>
-std::ostream& operator<<(std::ostream& os,
-                         const typename SPxSolverBase<R>::Status& status);
-
-/// Pretty-printing of algorithm.
-template <class R>
-std::ostream& operator<<(std::ostream& os,
-                         const typename SPxSolverBase<R>::Type& status);
-
-/// Pretty-printing of representation.
-template <class R>
-std::ostream& operator<<(std::ostream& os,
-                         const typename SPxSolverBase<R>::Representation& status);
-
 /* For Backwards compatibility */
 typedef SPxSolverBase<Real> SPxSolver;
 

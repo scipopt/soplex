@@ -58,8 +58,6 @@ namespace soplex
 {
 // Declarations to fix errors of the form "SPxMainSM is not a type"
 template <class R>
-class SPxSolverBase;
-template <class R>
 class SPxMainSM;
 template <class R>
 class SPxLPBase;

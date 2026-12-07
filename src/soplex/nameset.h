@@ -376,6 +376,8 @@ private:
    ///@}
 };
 
+/// Output operator.
+SOPLEX_EXPORT
 extern std::ostream& operator<<(std::ostream& s, const NameSet& nset);
 
 } // namespace soplex
