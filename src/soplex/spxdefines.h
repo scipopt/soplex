@@ -196,19 +196,6 @@ extern bool msginconsistent(const char* name, const char* file, int line);
 
 
 /*-----------------------------------------------------------------------------
- * multi-thread support
- *-----------------------------------------------------------------------------
- */
-// enable the user to compile without thread_local by setting USRCXXFLAGS=-DTHREADLOCAL=""
-#if !defined(SOPLEX_THREADLOCAL)
-#if defined(_MSC_VER) && _MSC_VER < 1900
-#define SOPLEX_THREADLOCAL
-#else
-#define SOPLEX_THREADLOCAL thread_local
-#endif
-#endif
-
-/*-----------------------------------------------------------------------------
  * Long double support, Parameters and Epsilons
  *-----------------------------------------------------------------------------
  */

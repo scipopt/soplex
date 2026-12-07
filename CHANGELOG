@@ -12,6 +12,7 @@ interface & parameters:
 - write real values with 17 significant digits in the LP, MPS, and basis matrix file writers
 - add header soplex_export.h with export attributes SOPLEX_EXPORT, SOPLEX_EXPORT_TEMPLATE, and SOPLEX_EXPORT_TEMPLATE_CLASS and remove macro SOPLEX_NO_EXPORT for selective visibility declaration
 - instantiate class templates for types Real, BoostedReal, float128, and cpp_dec_float of precision 50, 100, and 200 as well as SPxLPBase<Rational> with alias BoostedReal for multiprecision type in spxdefines.h to avoid recompilation in including projects
+- remove unused macro SOPLEX_THREADLOCAL in spxdefines.h and CMake compiler definition THREADLOCAL
 
 build system:
 - removed MT option.
