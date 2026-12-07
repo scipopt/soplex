@@ -57,9 +57,6 @@ class SSVectorBase : public VectorBase<R>, protected IdxSet
 {
 private:
 
-   friend class VectorBase<R>;
-   template < class S > friend class DSVectorBase;
-
    // ------------------------------------------------------------------------------------------------------------------
    /**@name Data */
    ///@{

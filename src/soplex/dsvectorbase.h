@@ -36,7 +36,6 @@ namespace soplex
 {
 template < class R > class VectorBase;
 template < class S > class SSVectorBase;
-template < class R > class SLinSolver;
 
 /**@brief   Dynamic sparse vectors.
  * @ingroup Algebra
@@ -51,8 +50,6 @@ template < class R > class SLinSolver;
 template < class R >
 class DSVectorBase : public SVectorBase<R>
 {
-   friend class SLinSolver<R>;
-
 private:
 
    // ------------------------------------------------------------------------------------------------------------------
