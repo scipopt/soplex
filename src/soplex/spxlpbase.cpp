@@ -27,5 +27,9 @@
 namespace soplex
 {
 SOPLEX_INSTANCE_TEMPLATE(SPxLPBase)
+#ifdef _MSC_VER
+template class SOPLEX_EXPORT SPxLPBase<Rational>;
+#else
 template class SOPLEX_EXPORT_TEMPLATE SPxLPBase<Rational>;
+#endif
 } // namespace soplex

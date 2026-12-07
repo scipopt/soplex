@@ -512,8 +512,6 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
 
 # Disable fused floating point contraction to enhance reproducibility across compilers and architectures.
 if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-   # TODO: manually export symbols
-   set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
    add_compile_options(/fp:precise /bigobj)
    add_definitions(/wd4100)
    add_definitions(/wd4661)

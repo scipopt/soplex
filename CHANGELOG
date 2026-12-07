@@ -27,6 +27,7 @@ build system:
 - generate config.h in include instead of source directory to avoid unnecessary recompilation in make system
 - replace make depend by generating dependencies during compilation in make system
 - set hidden visibility for GCC, Clang, and Intel compilers
+- remove CMake define CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS restricting export to SOPLEX_EXPORT for MSVC
 
 miscellaneous:
 
