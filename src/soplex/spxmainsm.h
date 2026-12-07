@@ -1286,20 +1286,6 @@ private:
                            DataArray<typename SPxSolverBase<R>::VarStatus>& cBasis,
                            DataArray<typename SPxSolverBase<R>::VarStatus>& rBasis, bool isOptimal) const;
    };
-   // friends
-   friend class FreeConstraintPS;
-   friend class EmptyConstraintPS;
-   friend class RowSingletonPS;
-   friend class ForceConstraintPS;
-   friend class FixVariablePS;
-   friend class FixBoundsPS;
-   friend class FreeZeroObjVariablePS;
-   friend class ZeroObjColSingletonPS;
-   friend class FreeColSingletonPS;
-   friend class DoubletonEquationPS;
-   friend class DuplicateRowsPS;
-   friend class DuplicateColsPS;
-   friend class AggregationPS;
 
 private:
    //------------------------------------
