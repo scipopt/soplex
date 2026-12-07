@@ -1003,17 +1003,6 @@ protected:
 
 };
 
-
-//
-// Auxiliary functions.
-//
-
-/// Pretty-printing of basis status.
-template <class R>
-std::ostream& operator<<(std::ostream& os,
-                         const typename SPxBasisBase<R>::SPxStatus& status);
-
-
 /* For backwards compatibility */
 typedef SPxBasisBase<Real> SPxBasis;
 

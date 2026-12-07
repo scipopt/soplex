@@ -93,8 +93,6 @@ public:
  */
 class SOPLEX_EXPORT SPxId : public DataKey
 {
-   friend std::ostream& operator<<(std::ostream& os, const SPxId& id);
-
 public:
 
    //--------------------------------
@@ -192,6 +190,9 @@ public:
    ///@}
 };
 
+/// Output operator.
+SOPLEX_EXPORT
+std::ostream& operator<<(std::ostream& os, const SPxId& id);
 
 } // namespace soplex
 #endif // _SPXID_H_
