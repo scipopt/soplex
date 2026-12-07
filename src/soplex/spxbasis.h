@@ -208,8 +208,6 @@ public:
       ///@}
 
       friend SPxBasisBase<R>;
-      template <class T> friend std::ostream& operator<< (std::ostream& os,
-            const Status& stat); //@todo is the <> required here?
 
    private:
 
