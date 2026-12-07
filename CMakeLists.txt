@@ -510,10 +510,6 @@ set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
 
-if(NOT "${CMAKE_CXX_COMPILE_FEATURES}" MATCHES "cxx_thread_local")
-   add_definitions(-DTHREADLOCAL=)
-endif()
-
 # Disable fused floating point contraction to enhance reproducibility across compilers and architectures.
 if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
    # TODO: manually export symbols
