@@ -64,9 +64,6 @@
 #pragma GCC visibility push(default)
 #endif
 #include <boost/multiprecision/number.hpp>
-#if defined(__GNUC__) && !defined(__clang__)
-#pragma GCC visibility pop
-#endif
 #if SOPLEX_HAS_QUADMATH
 #include <boost/multiprecision/float128.hpp>
 #endif /* SOPLEX_HAS_QUADMATH */
@@ -91,6 +88,9 @@
 #else /* !SOPLEX_HAS_GMP */
 #include <boost/multiprecision/cpp_int.hpp>
 #endif /* SOPLEX_HAS_GMP */
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC visibility pop
+#endif
 
 #endif /* SOPLEX_HAS_BOOST */
 
