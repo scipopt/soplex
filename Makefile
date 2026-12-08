@@ -230,6 +230,7 @@ include make/make.$(BASE)
 
 ifeq ($(SHARED),true)
 CPPFLAGS	+=	-fPIC
+LIBOFLAGS	+=	-DSOPLEX_BUILD_SHARED_LIB
 LIBBUILD	=	$(LINKCXX)
 ARFLAGS		=
 RANLIB		=

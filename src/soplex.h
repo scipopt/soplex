@@ -2135,14 +2135,6 @@ private:
    /// #numRows()
    void _removeRowsReal(int perm[]);
 
-   /// remove all rows with indices in array \p idx of size \p n; an array \p perm of size #numRows() may be passed
-   /// as buffer memory
-   void _removeRowsReal(int idx[], int n, int perm[]);
-
-   /// removes rows \p start to \p end including both; an array \p perm of size #numRows() may be passed as buffer
-   /// memory
-   void _removeRowRangeReal(int start, int end, int perm[]);
-
    /// removes column i
    void _removeColReal(int i);
 
@@ -2150,14 +2142,6 @@ private:
    /// new index where column \p i has been moved to; note that \p perm must point to an array of size at least
    /// #numColsReal()
    void _removeColsReal(int perm[]);
-
-   /// remove all columns with indices in array \p idx of size \p n; an array \p perm of size #numColsReal() may be
-   /// passed as buffer memory
-   void _removeColsReal(int idx[], int n, int perm[]);
-
-   /// removes columns \p start to \p end including both; an array \p perm of size #numColsReal() may be passed as
-   /// buffer memory
-   void _removeColRangeReal(int start, int end, int perm[]);
 
    /// invalidates solution
    void _invalidateSolution();
@@ -2662,9 +2646,6 @@ private:
 
    /// check whether persistent scaling is supposed to be reapplied again after unscaling
    bool _reapplyPersistentScaling() const;
-
-   /// checks the dual feasibility of the current basis
-   bool checkBasisDualFeasibility(VectorBase<R> feasVec);
    ///@}
 };
 

@@ -996,10 +996,6 @@ private:
    /**@name Private helpers */
    ///@{
    ///
-   void localAddRows(int start);
-   ///
-   void localAddCols(int start);
-   ///
    void setPrimal(VectorBase<R>& p_vector);
    ///
    void setSlacks(VectorBase<R>& p_vector);

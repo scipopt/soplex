@@ -120,8 +120,6 @@ public:
    //-------------------------------------
    /**@name Access / modification */
    ///@{
-   /// set max number of iterations before switching pricers
-   void setSwitchIters(int iters);
    /// clear the data
    void clear();
    /// set tolerances of internal pricers
