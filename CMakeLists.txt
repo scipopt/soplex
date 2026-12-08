@@ -512,9 +512,8 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
 
 # Disable fused floating point contraction to enhance reproducibility across compilers and architectures.
 if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-   add_compile_options(/fp:precise /bigobj)
-   add_definitions(/wd4100)
-   add_definitions(/wd4661)
+   add_compile_options(/fp:precise /W3)
+   add_definitions(/wd4251)
    add_definitions(-D_CRT_SECURE_NO_WARNINGS)
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "Intel")
    add_compile_options(-fp-model=precise)
