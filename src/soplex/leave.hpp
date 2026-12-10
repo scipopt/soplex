@@ -236,20 +236,33 @@ void SPxSolverBase<R>::getLeaveVals(
       case SPxBasisBase<R>::Desc::P_ON_UPPER :
          assert(rep() == ROW);
          ds.rowStatus(leaveNum) = this->dualRowStatus(leaveNum);
-         leavebound = 0;
+         leavebound = theLBbound[leaveIdx];
          leaveMax = R(-infinity);
          break;
 
       case SPxBasisBase<R>::Desc::P_ON_LOWER :
          assert(rep() == ROW);
          ds.rowStatus(leaveNum) = this->dualRowStatus(leaveNum);
-         leavebound = 0;
+         leavebound = theUBbound[leaveIdx];
          leaveMax = R(infinity);
          break;
 
       case SPxBasisBase<R>::Desc::P_FREE :
          assert(rep() == ROW);
-         throw SPxInternalCodeException("XLEAVE01 This should never happen.");
+         ds.rowStatus(leaveNum) = this->dualRowStatus(leaveNum);
+
+         if((*theFvec)[leaveIdx] < theLBbound[leaveIdx])
+         {
+            leavebound = theLBbound[leaveIdx];
+            leaveMax = R(-infinity);
+         }
+         else
+         {
+            leavebound = theUBbound[leaveIdx];
+            leaveMax = R(infinity);
+         }
+
+         break;
 
       case SPxBasisBase<R>::Desc::D_FREE :
          assert(rep() == COLUMN);
@@ -323,14 +336,14 @@ void SPxSolverBase<R>::getLeaveVals(
       case SPxBasisBase<R>::Desc::P_ON_UPPER :
          assert(rep() == ROW);
          ds.colStatus(leaveNum) = this->dualColStatus(leaveNum);
-         leavebound = 0;
+         leavebound = theLBbound[leaveIdx];
          leaveMax = R(-infinity);
          break;
 
       case SPxBasisBase<R>::Desc::P_ON_LOWER :
          assert(rep() == ROW);
          ds.colStatus(leaveNum) = this->dualColStatus(leaveNum);
-         leavebound = 0;
+         leavebound = theUBbound[leaveIdx];
          leaveMax = R(infinity);
          break;
 
@@ -514,16 +527,16 @@ void SPxSolverBase<R>::getLeaveVals2(
 
       case SPxBasisBase<R>::Desc::P_FREE :
          assert(rep() == COLUMN);
-#if 1
-         throw SPxInternalCodeException("XLEAVE04 This should never happen.");
-#else
-         SPX_MSG_ERROR(std::cerr << "ELEAVE53 ERROR: not yet debugged!" << std::endl;)
          ds.rowStatus(idx) = this->dualRowStatus(idx);
-         newCoPrhs = theURbound[idx];        // slack !!
-         newUBbound = R(infinity);
-         newLBbound = R(-infinity);
+
+         if(theCoPvec->delta()[idx] * leaveMax > 0)
+            newCoPrhs = theURbound[idx];
+         else
+            newCoPrhs = theLRbound[idx];
+
+         newUBbound = -this->lhs(idx);
+         newLBbound = -this->rhs(idx);
          enterBound = 0;
-#endif
          break;
 
       case SPxBasisBase<R>::Desc::P_FIXED :
