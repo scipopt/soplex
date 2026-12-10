@@ -107,7 +107,8 @@ R SPxSolverBase<R>::test(int i, typename SPxBasisBase<R>::Desc::Status stat) con
       assert(rep() == COLUMN);
       return (*thePvec)[i] - this->maxObj(i);
 
-   case SPxBasisBase<R>::Desc::P_FREE :
+   case SPxBasisBase<R>::Desc::P_FREE:
+      assert(rep() == COLUMN);
       x = this->maxObj(i) - (*thePvec)[i];
       return (x < 0) ? x : -x;
 
@@ -260,6 +261,11 @@ R SPxSolverBase<R>::coTest(int i, typename SPxBasisBase<R>::Desc::Status stat) c
    case SPxBasisBase<R>::Desc::P_ON_LOWER:
       assert(rep() == COLUMN);
       return this->maxRowObj(i) - (*theCoPvec)[i];             // slacks !
+
+   case SPxBasisBase<R>::Desc::P_FREE:
+      assert(rep() == COLUMN);
+      x = (*theCoPvec)[i] - this->maxRowObj(i);                // slacks !
+      return (x < 0) ? x : -x;
 
    default:
       return 0;
@@ -562,8 +568,8 @@ void SPxSolverBase<R>::getEnterVals
          enterVal = 0;
          enterPric = (*thePvec)[enterIdx];
          enterRO = this->maxObj(enterIdx);
+         enterMax = (enterRO - enterPric > 0) ? enterUB : enterLB;
          ds.colStatus(enterIdx) = SPxBasisBase<R>::Desc::D_UNDEFINED;
-         enterMax = (enterRO - enterPric > 0) ? R(infinity) : R(-infinity);
          break;
 
       // dual/rowwise cases:
@@ -709,14 +715,13 @@ void SPxSolverBase<R>::getEnterVals
 
       case SPxBasisBase<R>::Desc::P_FREE :
          assert(rep() == COLUMN);
-#if 1
-         throw SPxInternalCodeException("XENTER02 This should never happen.");
-#else
-         SPX_MSG_ERROR(std::cerr << "EENTER99 ERROR: not yet debugged!" << std::endl;)
+         enterUB = theURbound[enterIdx];
+         enterLB = theLRbound[enterIdx];
+         enterVal = 0;
          enterPric = (*theCoPvec)[enterIdx];
          enterRO = this->maxRowObj(enterIdx);
+         enterMax = (enterRO - enterPric > 0) ? enterUB : enterLB;
          ds.rowStatus(enterIdx) = SPxBasisBase<R>::Desc::D_UNDEFINED;
-#endif
          break;
 
       // dual/rowwise cases:
@@ -878,13 +883,8 @@ void SPxSolverBase<R>::getEnterVals2
 
       case SPxBasisBase<R>::Desc::P_FREE :
          assert(rep() == ROW);
-#if 1
-         throw SPxInternalCodeException("XENTER05 This should never happen.");
-#else
-         SPX_MSG_ERROR(std::cerr << "EENTER98 ERROR: not yet debugged!" << std::endl;)
 
-         if((*theCoPvec)[leaveIdx] - theLBbound[leaveIdx] <
-               theUBbound[leaveIdx] - (*theCoPvec)[leaveIdx])
+         if(theFvec->delta()[leaveIdx] * enterMax > 0)
          {
             leavebound = theLBbound[leaveIdx];
             theLRbound[idx] = leavebound;
@@ -895,8 +895,7 @@ void SPxSolverBase<R>::getEnterVals2
             theURbound[idx] = leavebound;
          }
 
-         ds.rowStatus(idx) = SPxBasisBase<R>::Desc::D_UNDEFINED;
-#endif
+         ds.rowStatus(idx) = this->dualRowStatus(idx);
          break;
 
       // primal/columnwise cases:
@@ -1040,7 +1039,7 @@ void SPxSolverBase<R>::getEnterVals2
             theUCbound[idx] = leavebound;
          }
 
-         ds.colStatus(idx) = SPxBasisBase<R>::Desc::D_UNDEFINED;
+         ds.colStatus(idx) = this->dualColStatus(idx);
          break;
 
       case SPxBasisBase<R>::Desc::P_FIXED:

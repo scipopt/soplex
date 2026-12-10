@@ -25,6 +25,7 @@ fixed bugs:
 - remove zero coefficients also after scaling in methods of SVectorBase<R>, SPxScaler<R>, and SPxLPBase<R> as well as small coefficients also from fixed columns in SPxMainSM<R>::handleExtremes() to keep numerics coherent
 - reset sparse pricing on representation and algorithm switch in SPxSolverBase<R>::setType() to account for dimension reference change
 - remove unnecessary output operator declaration of SPxBasisBase<R>::Desc duplicating template for SPxBasisBase<R>::Desc::Status to keep calls unambiguous
+- handle free row basis status in SPxSolverBase<R>::coTest(), SPxSolverBase<R>::getEnterVals(), SPxSolverBase<R>::getEnterVals2(), SPxSolverBase<R>::getLeaveVals(), and SPxSolverBase<R>::getLeaveVals2() to warm start reoptimization after relaxing row completely
 
 build system:
 - restrict the Boost multiprecision backends (mpfr_float, cpp_dec_float, and float128) in cmake to Boost 1.70 or newer, where variable-precision arithmetic is stable
