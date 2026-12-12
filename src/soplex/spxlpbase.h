@@ -709,7 +709,7 @@ public:
          assert(numValues <= 0 || rowStarts[i] + rowLengths[i] <= numValues);
 
          if(numValues <= 0)
-            LPRowSetBase<R>::add(&(lhsValues[i]), (S*)0, (int*)nullptr, 0, &(rhsValues[i]));
+            LPRowSetBase<R>::add(&(lhsValues[i]), (S*)nullptr, (int*)nullptr, 0, &(rhsValues[i]));
          else
             LPRowSetBase<R>::add(&(lhsValues[i]), &(rowValues[rowStarts[i]]), &(rowIndices[rowStarts[i]]),
                                  rowLengths[i], &(rhsValues[i]));
@@ -880,7 +880,7 @@ public:
          assert(numValues <= 0 || colStarts[i] + colLengths[i] <= numValues);
 
          if(numValues <= 0)
-            LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), (S*)0, (int*)nullptr, 0, &(upperValues[i]));
+            LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), (S*)nullptr, (int*)nullptr, 0, &(upperValues[i]));
          else
             LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), &(colValues[colStarts[i]]),
                                  &(colIndices[colStarts[i]]), colLengths[i], &(upperValues[i]));
