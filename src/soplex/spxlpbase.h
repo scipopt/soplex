@@ -878,7 +878,8 @@ public:
          assert(numValues <= 0 || colStarts[i] + colLengths[i] <= numValues);
 
          if(numValues <= 0)
-            LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), (S*)nullptr, (int*)nullptr, 0, &(upperValues[i]));
+            LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), (S*)nullptr, (int*)nullptr, 0,
+                                 &(upperValues[i]));
          else
             LPColSetBase<R>::add(&(objValue[i]), &(lowerValues[i]), &(colValues[colStarts[i]]),
                                  &(colIndices[colStarts[i]]), colLengths[i], &(upperValues[i]));
