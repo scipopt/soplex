@@ -1504,6 +1504,9 @@ void SPxMainSM<R>::AggregationPS::execute(VectorBase<R>& x, VectorBase<R>& y, Ve
           && NE(x[active_idx], m_oldlower, this->feastol())))
    {
       cStatus[active_idx] = SPxSolverBase<R>::BASIC;
+      z = r[active_idx] / m_row[active_idx];
+      y[m_i] += z;
+      r[m_j] = -aij * z;
       r[active_idx] = 0.0;
       assert(NE(m_upper, m_lower, this->epsilon()));
 
