@@ -6,6 +6,7 @@ features:
 performance:
 
 fixed bugs:
+- transfer reduced cost of basic remaining column to aggregated row dual in SPxMainSM<R>::AggregationPS::execute() to keep postsolved duals feasible
 
 interface & parameters:
 - change the SOPLEX_REAL_FORMAT macro from fixed-point to general conversion to avoid trailing zeros
