@@ -26,6 +26,7 @@ fixed bugs:
 - reset sparse pricing on representation and algorithm switch in SPxSolverBase<R>::setType() to account for dimension reference change
 - remove unnecessary output operator declaration of SPxBasisBase<R>::Desc duplicating template for SPxBasisBase<R>::Desc::Status to keep calls unambiguous
 - handle free row basis status in SPxSolverBase<R>::coTest(), SPxSolverBase<R>::getEnterVals(), SPxSolverBase<R>::getEnterVals2(), SPxSolverBase<R>::getLeaveVals(), and SPxSolverBase<R>::getLeaveVals2() to warm start reoptimization after relaxing row completely
+- transfer reduced cost of remaining basic column to aggregated row dual in SPxMainSM<R>::AggregationPS::execute() to keep dual valid
 
 build system:
 - restrict the Boost multiprecision backends (mpfr_float, cpp_dec_float, and float128) in cmake to Boost 1.70 or newer, where variable-precision arithmetic is stable
