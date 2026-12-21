@@ -1481,7 +1481,7 @@ void SPxMainSM<R>::AggregationPS::execute(VectorBase<R>& x, VectorBase<R>& y, Ve
                    )
    }
 
-   // dual:
+   // dual & basis:
    R dualVal = 0.0;
 
    for(int k = 0; k < m_col.size(); ++k)
@@ -1495,7 +1495,7 @@ void SPxMainSM<R>::AggregationPS::execute(VectorBase<R>& x, VectorBase<R>& y, Ve
    y[m_i] = z / aij;
    r[m_j] = 0.0;
 
-   // basis:
+   // the active variable is at a bound only implied by the aggregation
    if(((cStatus[active_idx] == SPxSolverBase<R>::ON_UPPER
          || cStatus[active_idx] == SPxSolverBase<R>::FIXED)
          && NE(x[active_idx], m_oldupper, this->feastol())) ||
@@ -1503,7 +1503,11 @@ void SPxMainSM<R>::AggregationPS::execute(VectorBase<R>& x, VectorBase<R>& y, Ve
            || cStatus[active_idx] == SPxSolverBase<R>::FIXED)
           && NE(x[active_idx], m_oldlower, this->feastol())))
    {
+      // the active variable should be in the basis
       cStatus[active_idx] = SPxSolverBase<R>::BASIC;
+      z = r[active_idx] / m_row[active_idx];
+      y[m_i] += z;
+      r[m_j] -= aij * z;
       r[active_idx] = 0.0;
       assert(NE(m_upper, m_lower, this->epsilon()));
 
