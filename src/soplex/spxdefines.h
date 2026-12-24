@@ -94,7 +94,7 @@ namespace soplex
 // Overloaded EQ function
 bool EQ(int a, int b);
 
-#define SOPLEX_VERSION         811
+#define SOPLEX_VERSION         812
 #define SOPLEX_VERSION_SUB       0  ///< @deprecated Always 0
 #define SOPLEX_SUBVERSION        0  ///< @deprecated Always 0
 #define SOPLEX_APIVERSION       22

@@ -51,7 +51,7 @@ include make/make.detecthost
 # default settings
 #-----------------------------------------------------------------------------
 
-VERSION		:=	8.1.1
+VERSION		:=	8.1.2
 SPXGITHASH	=
 
 VERBOSE		=	false
